@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Found Item</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="header-img">
+<img src="header.png">
+</div>
+<nav>
+<a href="index.html">Home</a> |
+<a href="report_lost.html">Report Lost</a> |
+<a href="report_found.html">Report Found</a> |
+<a href="lost_items.html">View Lost Items</a> |
+<a href="found_items.html">View Found Items</a>
+</nav>
+
+<h2>Report Found Item</h2>
+
+<form>
+
+<label>Your Name:</label><br>
+<input type="text" id="fname"><br><br>
+
+<label>Found Item:</label><br>
+<input type="text" id="fitem"><br><br>
+
+<label>Location Found:</label><br>
+<input type="text" id="flocation"><br><br>
+
+<label>Contact Number:</label><br>
+<input type="text" id="fcontact"><br><br>
+
+<button type="button" onclick="saveFound()">Submit</button>
+
+</form>
+
+<script>
+
+function saveFound(){
+
+let name=document.getElementById("fname").value;
+let item=document.getElementById("fitem").value;
+let location=document.getElementById("flocation").value;
+let contact=document.getElementById("fcontact").value;
+
+localStorage.setItem("found_name",name);
+localStorage.setItem("found_item",item);
+localStorage.setItem("found_location",location);
+localStorage.setItem("found_contact",contact);
+localStorage.setItem("found_status","Found");
+
+alert("Found item reported successfully!");
+
+}
+
+</script>
+
+</body>
+</html>

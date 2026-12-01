@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="header-img">
+<img src="header.png">
+</div>
+
+<h2>Student Login</h2>
+
+<form onsubmit="login(event)">
+
+<input type="text" id="regno" placeholder="Register Number">
+
+<input type="password" id="password" placeholder="Password">
+
+<button type="submit">Login</button>
+
+</form>
+
+<script>
+
+function login(e){
+e.preventDefault();
+
+// GET VALUES
+let reg = document.getElementById("regno").value;
+let pass = document.getElementById("password").value;
+
+// USERS DATA
+let users = [
+{reg:"71812411051", pass:"riyababu58"},
+{reg:"71812411012", pass:"1234"}
+];
+
+// CHECK LOGIN
+let valid = users.find(u => u.reg === reg && u.pass === pass);
+
+if(valid){
+localStorage.setItem("login","true");
+alert("Login Successful!");
+window.location.href="index.html";
+}else{
+alert("Invalid Login");
+}
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Report Lost Item</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="header-img">
+<img src="header.png">
+</div>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="report_lost.html">Report Lost</a> |
+<a href="report_found.html">Report Found</a> |
+<a href="lost_items.html">View Lost Items</a> |
+<a href="found_items.html">View Found Items</a>
+</nav>
+<br><br>
+<h2>Report Lost Item</h2>
+<form>
+<label>Your Name:</label><br>
+<input type="text" id="name" placeholder="Enter your name"><br><br>
+<label>Lost Item:</label><br>
+<input type="text" id="item" placeholder="Enter lost item"><br><br>
+<label>Location Lost:</label><br>
+<input type="text" id="location" placeholder="Enter location"><br><br>
+<label>Upload Item Photo:</label><br>
+<input type="file" id="photo"><br><br>
+<label>Contact Number:</label><br>
+<input type="text" id="contact" placeholder="Enter phone number"><br><br>
+<button onclick="saveData()">Submit</button>
+</form>
+<script>
+function saveData(){
+
+let name=document.getElementById("name").value;
+let item=document.getElementById("item").value;
+let location=document.getElementById("location").value;
+let contact=document.getElementById("contact").value;
+
+// get old data
+let items = JSON.parse(localStorage.getItem("lost_items")) || [];
+
+// add new item
+items.push({
+name:name,
+item:item,
+location:location,
+contact:contact,
+status:"Lost"
+});
+
+// save again
+localStorage.setItem("lost_items", JSON.stringify(items));
+
+alert("Lost item added!");
+
+}
+</script>
+</script>
+</body>
+</html>

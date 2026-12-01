@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Found Items List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="header-img">
+<img src="header.png">
+</div>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="report_lost.html">Report Lost</a> |
+<a href="report_found.html">Report Found</a> |
+<a href="lost_items.html">View Lost Items</a> |
+<a href="found_items.html">View Found Items</a>
+</nav>
+
+<h2>Found Items List</h2>
+
+<input type="text" id="searchBox" placeholder="Search item..." onkeyup="searchItem()">
+
+<br><br>
+
+<table border="1" align="center" cellpadding="10">
+
+<tr>
+<th>Name</th>
+<th>Item</th>
+<th>Location</th>
+<th>Contact</th>
+<th>Status</th>
+</tr>
+
+<tr id="row1">
+<td id="name"></td>
+<td id="item"></td>
+<td id="location"></td>
+<td id="contact"></td>
+<td id="status"></td>
+</tr>
+
+</table>
+
+<script>
+
+document.getElementById("name").innerHTML = localStorage.getItem("found_name");
+document.getElementById("item").innerHTML = localStorage.getItem("found_item");
+document.getElementById("location").innerHTML = localStorage.getItem("found_location");
+document.getElementById("contact").innerHTML = localStorage.getItem("found_contact");
+document.getElementById("status").innerHTML = localStorage.getItem("found_status");
+
+function searchItem(){
+
+let input=document.getElementById("searchBox").value.toLowerCase();
+let item=document.getElementById("item").innerHTML.toLowerCase();
+
+if(item.includes(input)){
+document.getElementById("row1").style.display="";
+}
+else{
+document.getElementById("row1").style.display="none";
+}
+
+}
+
+</script>
+
+</body>
+</html>

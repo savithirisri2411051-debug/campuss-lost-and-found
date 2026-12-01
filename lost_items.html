@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Lost Items List</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="header-img">
+<img src="header.png">
+</div>
+
+<nav>
+<a href="index.html">Home</a> |
+<a href="report_lost.html">Report Lost</a> |
+<a href="report_found.html">Report Found</a> |
+<a href="lost_items.html">Lost Items</a> |
+<a href="found_items.html">Found Items</a>
+</nav>
+
+<h2>Lost Items List</h2>
+
+<input type="text" id="searchBox" placeholder="Search item..." onkeyup="searchItem()">
+
+<br><br>
+
+<table border="1" align="center" cellpadding="10" id="table">
+
+<tr>
+<th>Name</th>
+<th>Item</th>
+<th>Location</th>
+<th>Contact</th>
+<th>Status</th>
+</tr>
+
+</table>
+
+<script>
+
+// Load all items
+let data = JSON.parse(localStorage.getItem("lost_items")) || [];
+
+let table = document.getElementById("table");
+
+// Show all items
+function displayTable(items){
+
+// remove old rows except header
+table.innerHTML = `
+<tr>
+<th>Name</th>
+<th>Item</th>
+<th>Location</th>
+<th>Contact</th>
+<th>Status</th>
+</tr>
+`;
+
+items.forEach(function(d){
+
+let row = table.insertRow();
+
+row.insertCell(0).innerHTML = d.name;
+row.insertCell(1).innerHTML = d.item;
+row.insertCell(2).innerHTML = d.location;
+row.insertCell(3).innerHTML = d.contact;
+row.insertCell(4).innerHTML = d.status;
+
+});
+
+}
+
+// Initial display
+displayTable(data);
+
+// Search function
+function searchItem(){
+
+let input = document.getElementById("searchBox").value.toLowerCase();
+
+let filtered = data.filter(function(d){
+return d.item.toLowerCase().includes(input);
+});
+
+displayTable(filtered);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Campus Lost & Found</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- LOGIN CHECK -->
+<script>
+if(localStorage.getItem("login") !== "true"){
+window.location.href="login.html";
+}
+</script>
+
+<!-- HEADER -->
+<div class="header-img">
+<img src="header.png">
+</div>
+
+<!-- NAVBAR -->
+<nav>
+<a href="index.html">Home</a>
+<a href="report_lost.html">Report Lost</a>
+<a href="report_found.html">Report Found</a>
+<a href="lost_items.html">Lost Items</a>
+<a href="found_items.html">Found Items</a>
+<a href="#" onclick="logout()">Logout</a>
+</nav>
+
+<h1>Campus Lost & Found Portal</h1>
+
+<!-- DASHBOARD -->
+<div class="dashboard">
+
+<div class="card">
+<h3>Report Lost Item</h3>
+<p>Submit details of lost items</p>
+<a href="report_lost.html"><button>Open</button></a>
+</div>
+
+<div class="card">
+<h3>Report Found Item</h3>
+<p>Report items you found</p>
+<a href="report_found.html"><button>Open</button></a>
+</div>
+
+<div class="card">
+<h3>Lost Items</h3>
+<p>View all reported lost items</p>
+<a href="lost_items.html"><button>View</button></a>
+</div>
+
+<div class="card">
+<h3>Found Items</h3>
+<p>Check items that were found</p>
+<a href="found_items.html"><button>View</button></a>
+</div>
+
+</div>
+
+<!-- LOGOUT FUNCTION -->
+<script>
+function logout(){
+localStorage.removeItem("login");
+alert("Logged out successfully!");
+window.location.href="login.html";
+}
+</script>
+
+</body>
+</html>
